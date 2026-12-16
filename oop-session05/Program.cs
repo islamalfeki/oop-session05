@@ -26,6 +26,39 @@
              * 
              */
             #endregion
+
+            #region Question02
+            /*
+             * 
+             * Q2 Shallow Copy vs Deep Copy
+             * 
+             * a) What is a Shallow Copy?
+             * 
+             * Shallow copy is a one of object copying types that creates a new object and copies all value type fields
+             * Shallow copy don't copy the nested objects so both objects point to the same nested objects
+             * 
+             * b) What is a Deep Copy?
+             * 
+             * Deep Copy is a one of object copying types that creates a new object and copies all value type fields and Nested objects
+             * 
+             * c) What happens to reference-type members when a Shallow Copy is created?
+             * 
+             * only the references of reference-type members are copied, not the objects they point to. 
+             * Both the original object and the copy refer to the same objects in memory.
+             * it will copy the reference and objects will point to the same 
+             * 
+             * d) What happens to reference-type members when a Deep Copy is created?
+             * 
+             * The copying is done recursively, so nested objects are copied too.
+             * The original and the copy refer to separate objects in memory.
+             * 
+             * e) Give one situation where Deep Copy would be safer than Shallow Copy.
+             * 
+             * when you need to modify a copy of an object without affecting the original, 
+             * and the object contains reference-type members.
+             * 
+            */
+            #endregion
         }
     }
 }
