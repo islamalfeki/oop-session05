@@ -1,4 +1,6 @@
-﻿namespace oop_session05
+﻿using System.Reflection.Metadata;
+
+namespace oop_session05
 {
     internal class Program
     {
@@ -100,6 +102,29 @@
             * no, you cannot create object from a static class
             * 
             * */
+            #endregion
+
+            #region Question04
+            /*
+            * Q4 Extension Methods
+            * 
+            * a) What is an Extension Method?
+            * 
+            * it's a mehtod that let you add new methods to existing types without modifying the original type
+            * 
+            * b) What keyword must be used in the first parameter of an extension method?
+            * 
+            * this keyword
+            * 
+            * c) Where must an extension method be declared?
+            * 
+            * An extension method must be declared inside a static class
+            * 
+            * d) Can an extension method access private members of the class it extends?
+            * 
+            * No, an extension method cannot access the private members of the class it extends.
+            * 
+            */
             #endregion
         }
     }
