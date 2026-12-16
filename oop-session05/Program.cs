@@ -59,6 +59,48 @@
              * 
             */
             #endregion
+
+            #region Question03
+            /*
+            * Q3 Static Members
+            * 
+            * a) What is a static field, and how is it different from an instance field ?
+            * 
+            * Static Field
+            * static field belong to the class not to any object
+            * there is only one copy of static member shared by all objects
+            * static member can be accessed using class name without creating an object
+            * static members are created once and exist for the lifetime of the application
+            * 
+            * Instance Field
+            * belongs to an object
+            * each object has its own copy
+            * Accessed using object reference
+            * exists as long as object exists
+            * 
+            * 
+            * b) What is a static method? Can a static method directly access instance members?
+            * 
+            * A static method is a method that belongs to the class itself
+            * it is called using the class name, without creating an instance.
+            * No, a static method cannot directly access instance members
+            * 
+            * c) What is a static constructor, and when is it executed ?
+            * 
+            * A static constructor is a special constructor used to initialize the static members of a class, 
+            * or to perform an action that needs to happen only once. 
+            * It has no access modifiers and no parameters, and it cannot be called directly.
+            * 
+            * 
+            * it is executed automatically before any static member is used
+            * 
+            * d) What is a static class? Can you create an object from a static class?
+            * 
+            * it is a class used to group related static members and it cannot be instantiated
+            * no, you cannot create object from a static class
+            * 
+            * */
+            #endregion
         }
     }
 }
