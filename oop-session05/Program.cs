@@ -126,6 +126,34 @@ namespace oop_session05
             * 
             */
             #endregion
+
+            #region Question05
+            /*
+            * Q5 Partial Classes and Partial Methods
+            * 
+            * a) What is a Partial Class?
+            * 
+            * Partial Class is a class that allow you to split definition of a class into multiple files
+            * All parts are compined by the compiler into a single class
+            * 
+            * b) Why would a developer split one class into multiple files? 
+            * 
+            * 1. to separate generated code from handwritten code
+            * 2. to oraganize a large class
+            * 3. to let several developers work on the same class
+            * 
+            * 
+            * c) What is a Partial Method?
+            * 
+            * A Partial method is a method declaration without an implementation in the class
+            * it can be optionally implemented in another part
+            * 
+            * d) What happens if a declared partial method has no implementation?
+            * 
+            * If a partial method has no implementation, the compiler removes the method declaration and all calls to it.
+            * 
+            */
+            #endregion
         }
     }
 }
