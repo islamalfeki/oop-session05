@@ -14,6 +14,7 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
         private string description = "Unknown";
         private decimal weight;
         private decimal deliveryFee;
+        private static int totalShipmentsCreated ;
         #endregion
 
         #region Properties
@@ -67,13 +68,8 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
         #endregion
 
         #region CTORs
-        public Shipment(string trackingCode)
+        public Shipment(string trackingCode) : this(trackingCode, "Unknown", 1, 50, new DeliveryAddress("Unknown", "Unknown", 1))
         {
-            TrackingCode = trackingCode;
-            Description = "Unknown";
-            Weight = 1;
-            DeliveryFee = 50;
-            Destination = new DeliveryAddress("Unknown" , "Unknown" , 1);
         }
 
         public Shipment(string trackingCode , string description , decimal weight , decimal deliveryFee , DeliveryAddress destination) 
@@ -83,6 +79,13 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination;
+            totalShipmentsCreated++;
+        }
+
+        static Shipment()
+        {
+            totalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized ");
         }
 
         #endregion
@@ -128,6 +131,11 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
             copy.Destination = Destination.Clone();
 
             return copy;
+        }
+
+        public static int GetTotalShipmentsCreated() 
+        {  
+            return totalShipmentsCreated; 
         }
 
 

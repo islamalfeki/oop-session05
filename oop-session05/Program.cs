@@ -1,5 +1,6 @@
 ﻿using oop_session05.DeliverySystem.DeliveryCenterClasses;
 using oop_session05.DeliverySystem.ShipmentClasses;
+using System.Diagnostics.Metrics;
 using System.Net;
 using System.Reflection.Metadata;
 using System.Runtime.Intrinsics.X86;
@@ -204,21 +205,59 @@ namespace oop_session05
              *• Change the address of the copied shipment; the original address must remain unchanged.
             */
 
-            Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
-            Shipment shipment2 = shipment1.DeepCopy();
-            Console.WriteLine(ReferenceEquals(shipment1 , shipment2)); // False -> Different objects
-            Console.WriteLine(ReferenceEquals(shipment1.Destination, shipment2.Destination));  // False -> Different Address
-            Console.WriteLine();
+            //Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            //Shipment shipment2 = shipment1.DeepCopy();
+            //Console.WriteLine(ReferenceEquals(shipment1 , shipment2)); // False -> Different objects
+            //Console.WriteLine(ReferenceEquals(shipment1.Destination, shipment2.Destination));  // False -> Different Address
+            //Console.WriteLine();
 
-            shipment2.Destination.City = "Giza";
-            Console.WriteLine(shipment2.Destination.City);   // Giza
-            Console.WriteLine(shipment1.Destination.City);   // Cairo -> original shipment not affected
+            //shipment2.Destination.City = "Giza";
+            //Console.WriteLine(shipment2.Destination.City);   // Giza
+            //Console.WriteLine(shipment1.Destination.City);   // Cairo -> original shipment not affected
 
 
 
             #endregion
 
+            #region Static Field & Static CTOR & Static Method & Static Method & Static Class
+            /*
+             * • Add a static field to Shipment: TotalShipmentsCreated.
+             * • It should keep track of the total number of Shipment objects created. 
+             * • Every time a shipment is created, increment the counter.
+             * • The value must be shared between all shipment objects.
+             * 
+             * 
+             * • Add a static constructor to Shipment. 
+             * • Initialize the shipment counter and display a message indicating that static initialization has happened. 
+             * • The static constructor must not be called manually. 
+             * 
+             * • Add: static int GetTotalShipmentsCreated(). 
+             * • Return the total number of shipment objects created. 
+             * • Call the method without creating a Shipment object just to access the method.
+             * 
+             * • Create a static class named DeliveryUtilities. 
+             * • Add static methods: PrintSeparator() and PrintSystemTitle(). 
+             * • Use these methods throughout Main() instead of repeatedly writing the same separator/title code.
 
+            */
+
+            DeliveryAddress addr = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+
+            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, addr);
+            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, addr, 30);
+            InternationalShipment international = new InternationalShipment(
+                "SH003", "Television", 8, 120, addr, "Germany", 100);
+
+            // Call the method without creating a Shipment object just to access the method
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+            //Shipment System Initialized
+            //Total Shipments Created: 3
+
+
+            // Use these methods throughout Main() instead of repeatedly writing the same separator/title code
+            DeliveryUtilities.PrintSystemTitle("Delivery Center");
+
+            #endregion
 
         }
     }
