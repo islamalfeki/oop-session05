@@ -303,6 +303,116 @@ namespace oop_session05
 
             #endregion
 
+            #region Main
+            DeliveryUtilities.PrintSystemTitle("Smart Delivery Management System");
+            Shipment.GetTotalShipmentsCreated();
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSystemTitle("Creating Shipments...");
+
+            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80,
+                new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            Console.WriteLine("Standard Shipment Created");
+
+            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60,
+                new DeliveryAddress("Cairo", "Tahrir Street", 15), 30);
+            Console.WriteLine("Express Shipment Created");
+
+            InternationalShipment international = new InternationalShipment("SH003", "Television", 8, 120,
+                new DeliveryAddress("Cairo", "Tahrir Street", 15), "Germany", 100);
+            Console.WriteLine("International Shipment Created");
+
+            Console.WriteLine($"\nTotal Shipments Created : {Shipment.GetTotalShipmentsCreated()}\n");
+
+            DeliveryUtilities.PrintSystemTitle("Object Copying");
+
+            // Demonstrate reference assignment between two shipment variables. 
+            // Demonstrate that reference assignment does not create a new object.
+
+            Shipment shipment1 = standard;
+            Shipment shipment2 = shipment1;                      // reference assignment, NOT a new object
+            Console.WriteLine($"Original Shipment  : {shipment1.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment  : {shipment2.TrackingCode}");
+            Console.WriteLine($"\nSame Object : {ReferenceEquals(shipment1, shipment2)}");
+
+            Shipment copied = shipment1.CopyShipment();          // a real copy
+            Console.WriteLine($"Same Object after CopyShipment() : {ReferenceEquals(shipment1, copied)}\n");
+
+            //  Create a Shallow Copy using MemberwiseClone(). 
+            Console.WriteLine("--------------------------------------------------------------");
+            Console.WriteLine("Shallow Copy");
+            Console.WriteLine("--------------------------------------------------------------");
+            Console.WriteLine();
+
+
+            Shipment shallow = express.ShallowCopy();
+            Console.WriteLine($"Different shipment objects : {!ReferenceEquals(express, shallow)}");
+            Console.WriteLine($"Original Shipment Address : {express.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallow.Destination.City}");
+
+            // Demonstrate that the shallow copy shares the same DeliveryAddress. 
+            Console.WriteLine("\nChanging copied shipment address...\n");
+            shallow.Destination.City = "Giza";
+
+            Console.WriteLine($"Original Shipment Address : {express.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallow.Destination.City}");
+            Console.WriteLine($"\nSame DeliveryAddress Object : {ReferenceEquals(express.Destination, shallow.Destination)}\n");
+
+            // Create a Deep Copy. 
+            Console.WriteLine("--------------------------------------------------------------");
+            Console.WriteLine("Deep Copy");
+            Console.WriteLine("--------------------------------------------------------------");
+            Console.WriteLine();
+
+            Shipment deep = standard.DeepCopy();
+            Console.WriteLine($"Original Shipment Address : {standard.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deep.Destination.City}");
+
+            //  Demonstrate that the deep copy has an independent DeliveryAddress.
+            Console.WriteLine("\nChanging copied shipment address...\n");
+            deep.Destination.City = "Giza";
+
+            Console.WriteLine($"Original Shipment Address : {standard.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deep.Destination.City}");
+            Console.WriteLine($"\nSame DeliveryAddress Object : {ReferenceEquals(standard.Destination, deep.Destination)}\n");
+
+            DeliveryUtilities.PrintSystemTitle("Extension Methods");
+
+            Console.WriteLine(standard.GetSummary());
+            Console.WriteLine(express.GetSummary());
+            Console.WriteLine(international.GetSummary());
+            Console.WriteLine();
+            Console.WriteLine($"SH001 Is Delivered : {standard.IsDelivered()}");
+            Console.WriteLine($"SH003 Is Delivered : {international.IsDelivered()}\n");
+
+            DeliveryUtilities.PrintSystemTitle("Tracking Status");
+            express.UpdateTrackingStatus("Out For Delivery");     
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSystemTitle("Static Utilities");
+            Console.WriteLine("--------------------------------------------------------------");
+            Console.WriteLine("Delivery Center");
+            Console.WriteLine("--------------------------------------------------------------");
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}\n");
+
+            DeliveryUtilities.PrintSystemTitle("Partial Method");
+            standard.UpdateTrackingStatus("Delivered");
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSystemTitle("Assignment 04 Check");
+            DeliveryCenter center = new DeliveryCenter("Main Center");
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+            center.PrintAllShipments();
+            center.PrintTrackingStatuses();
+            center.PrintInsuranceCost();
+
+            DeliveryUtilities.PrintSystemTitle("Assignment Completed");
+
+
+            #endregion
+
         }
     }
 }
