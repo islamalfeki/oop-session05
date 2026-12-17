@@ -184,20 +184,41 @@ namespace oop_session05
              * affected.
              */
 
+            //Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+
+            //Shipment shipment2 = shipment1.ShallowCopy();
+            //Console.WriteLine(ReferenceEquals(shipment1,shipment2)); // False -> different objects
+            //Console.WriteLine(ReferenceEquals(shipment1.Destination , shipment2.Destination));  // true -> same Address
+            //Console.WriteLine();
+            //shipment2.Destination.City = "Giza";
+            //Console.WriteLine(shipment2.Destination.City);  // Giza
+            //Console.WriteLine(shipment1.Destination.City);  // Giza -> orignal shipment affected
+
+
+            #endregion
+
+            #region Deep Copy
+            /*
+             *• Create Shipment DeepCopy().
+             *• The Deep Copy must create a new Shipment and a new DeliveryAddress.
+             *• Change the address of the copied shipment; the original address must remain unchanged.
+            */
+
             Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
-
-            Shipment shipment2 = shipment1.ShallowCopy();
-            Console.WriteLine(ReferenceEquals(shipment1,shipment2)); // False -> different objects
-            Console.WriteLine(ReferenceEquals(shipment1.Destination , shipment2.Destination));  // true -> same Address
+            Shipment shipment2 = shipment1.DeepCopy();
+            Console.WriteLine(ReferenceEquals(shipment1 , shipment2)); // False -> Different objects
+            Console.WriteLine(ReferenceEquals(shipment1.Destination, shipment2.Destination));  // False -> Different Address
             Console.WriteLine();
-            shipment2.Destination.City = "Giza";
-            Console.WriteLine(shipment2.Destination.City);  // Giza
-            Console.WriteLine(shipment1.Destination.City);  // Giza -> orignal shipment affected
 
+            shipment2.Destination.City = "Giza";
+            Console.WriteLine(shipment2.Destination.City);   // Giza
+            Console.WriteLine(shipment1.Destination.City);   // Cairo -> original shipment not affected
 
 
 
             #endregion
+
+
 
         }
     }

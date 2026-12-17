@@ -23,5 +23,10 @@ namespace oop_session05.DeliverySystem.DeliveryCenterClasses
         {
             return $"{BuildingNumber}, {Street}, {City}";
         }
+
+        public DeliveryAddress Clone()
+        {
+            return new DeliveryAddress(City, Street, BuildingNumber);
+        }
     }
 }

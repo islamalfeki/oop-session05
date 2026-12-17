@@ -120,7 +120,17 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
         {
             return (Shipment)this.MemberwiseClone();
         }
-        
+
+        public Shipment DeepCopy()
+        {
+            Shipment copy = (Shipment)MemberwiseClone();
+
+            copy.Destination = Destination.Clone();
+
+            return copy;
+        }
+
+
         #endregion
 
     }
