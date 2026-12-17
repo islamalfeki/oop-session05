@@ -1,0 +1,127 @@
+﻿using oop_session05.DeliverySystem.DeliveryCenterClasses;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace oop_session05.DeliverySystem.ShipmentClasses
+{
+    internal abstract class Shipment
+    {
+        #region Attributes
+        private string trackingCode = "Unknown";
+        private string description = "Unknown";
+        private decimal weight;
+        private decimal deliveryFee;
+        #endregion
+
+        #region Properties
+
+        public DeliveryAddress Destination { get; set; }
+
+        public string TrackingCode
+        {
+            get { return trackingCode; }
+            private set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                    trackingCode = value;
+            }
+        }
+
+        public string Description
+        {
+            get { return description; }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                    description = value;
+            }
+        }
+
+        public decimal Weight
+        {
+            get { return weight; }
+            set
+            {
+                if (value > 0)
+                    weight = value;
+            }
+        }
+
+        public decimal DeliveryFee
+        {
+            get { return deliveryFee; }
+            private set
+            {
+                if (value > 0)
+                    deliveryFee = value;
+            }
+        }
+
+        // abstract property
+        public abstract decimal EstimatedCost { get;  }
+
+    
+        #endregion
+
+        #region CTORs
+        public Shipment(string trackingCode)
+        {
+            TrackingCode = trackingCode;
+            Description = "Unknown";
+            Weight = 1;
+            DeliveryFee = 50;
+            Destination = new DeliveryAddress("Unknown" , "Unknown" , 1);
+        }
+
+        public Shipment(string trackingCode , string description , decimal weight , decimal deliveryFee , DeliveryAddress destination) 
+        {
+            TrackingCode = trackingCode;
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+            Destination = destination;
+        }
+
+        #endregion
+
+        #region Methods
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+                DeliveryFee = newFee;
+        }
+
+        // abstract method
+        public abstract void PrintShipment();
+
+        // Method Overloading
+        public void UpdateWeight(decimal newWeight)
+        {
+           Weight = newWeight; 
+        }
+
+        public void UpdateWeight (decimal newWeight , decimal extraPackingWeight)
+        {
+            if (extraPackingWeight < 0)
+                return;
+
+            Weight = newWeight + extraPackingWeight;
+        }
+
+        public Shipment CopyShipment()
+        {
+            return ShallowCopy();
+        }
+
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)this.MemberwiseClone();
+        }
+        
+        #endregion
+
+    }
+}

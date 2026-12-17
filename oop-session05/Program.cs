@@ -1,4 +1,6 @@
-﻿using System.Reflection.Metadata;
+﻿using oop_session05.DeliverySystem.DeliveryCenterClasses;
+using oop_session05.DeliverySystem.ShipmentClasses;
+using System.Reflection.Metadata;
 
 namespace oop_session05
 {
@@ -154,6 +156,21 @@ namespace oop_session05
             * 
             */
             #endregion
+
+            #region Object Copying
+            // Add object-copying functionality to the Shipment class. 
+            // • Create a method: Shipment CopyShipment(). 
+            // • The method should create a copy of the current shipment.
+            // • Demonstrate the difference between assigning one object variable to another and creating an actual copy.
+
+            Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            Shipment shipment2 = shipment1;                      // same reference, NOT a copy
+            Console.WriteLine(ReferenceEquals(shipment1 , shipment2));  // True
+
+            Shipment copy = shipment1.CopyShipment();           // new object
+            Console.WriteLine(ReferenceEquals(shipment1 , copy));   // false
+            #endregion
+
         }
     }
 }
