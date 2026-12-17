@@ -16,6 +16,10 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
 
         public override decimal EstimatedCost => throw new NotImplementedException();
 
+        public override string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Completed";
+        }
 
         public override void PrintShipment()
         {

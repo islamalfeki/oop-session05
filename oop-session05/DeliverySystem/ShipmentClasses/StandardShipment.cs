@@ -23,7 +23,7 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
         }
 
 
-        public string GetTrackingStatus()
+        public override string GetTrackingStatus()
         {
             return $"Shipment {TrackingCode} is Ready";
         }

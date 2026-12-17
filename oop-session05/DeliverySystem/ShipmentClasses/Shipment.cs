@@ -99,6 +99,7 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
 
         // abstract method
         public abstract void PrintShipment();
+        public abstract string GetTrackingStatus();
 
         // Method Overloading
         public void UpdateWeight(decimal newWeight)

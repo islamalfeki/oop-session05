@@ -75,7 +75,7 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
             Console.WriteLine($"Customs Fee   : {CustomsFee}");
         }
 
-        public string GetTrackingStatus()
+        public override string GetTrackingStatus()
         {
             return $"Shipment {TrackingCode} has been Delivered";
         }

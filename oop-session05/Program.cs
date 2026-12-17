@@ -2,6 +2,7 @@
 using oop_session05.DeliverySystem.ShipmentClasses;
 using System.Diagnostics.Metrics;
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Reflection.Metadata;
 using System.Runtime.Intrinsics.X86;
 using System.Threading.Channels;
@@ -241,22 +242,39 @@ namespace oop_session05
 
             */
 
-            DeliveryAddress addr = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            //DeliveryAddress addr = new DeliveryAddress("Cairo", "Tahrir Street", 15);
 
-            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, addr);
-            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, addr, 30);
+            //StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, addr);
+            //ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, addr, 30);
+            //InternationalShipment international = new InternationalShipment(
+            //    "SH003", "Television", 8, 120, addr, "Germany", 100);
+
+            //// Call the method without creating a Shipment object just to access the method
+            //Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+            ////Shipment System Initialized
+            ////Total Shipments Created: 3
+
+
+            //// Use these methods throughout Main() instead of repeatedly writing the same separator/title code
+            //DeliveryUtilities.PrintSystemTitle("Delivery Center");
+
+            #endregion
+
+            #region Extension Mehtod
+            /*
+            * • Create a static class named ShipmentExtensions.
+            * • Add string GetSummary(this Shipment shipment). 
+            * • The summary must contain Tracking Code, Shipment Type, Weight, and Tracking Status.
+            * SH001 | Standard | 3 KG | In Transit 
+            * • Add bool IsDelivered(this Shipment shipment). 
+            * • Return true only when the tracking status is Delivered.
+            */
+
             InternationalShipment international = new InternationalShipment(
-                "SH003", "Television", 8, 120, addr, "Germany", 100);
+                "SH003", "Television", 8, 120, new DeliveryAddress("Cairo", "Tahrir Street", 15), "Germany", 100);
 
-            // Call the method without creating a Shipment object just to access the method
-            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
-            //Shipment System Initialized
-            //Total Shipments Created: 3
-
-
-            // Use these methods throughout Main() instead of repeatedly writing the same separator/title code
-            DeliveryUtilities.PrintSystemTitle("Delivery Center");
-
+            Console.WriteLine(international.GetSummary());
+            Console.WriteLine(international.IsDelivered());
             #endregion
 
         }
