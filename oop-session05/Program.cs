@@ -1,6 +1,9 @@
 ﻿using oop_session05.DeliverySystem.DeliveryCenterClasses;
 using oop_session05.DeliverySystem.ShipmentClasses;
+using System.Net;
 using System.Reflection.Metadata;
+using System.Runtime.Intrinsics.X86;
+using System.Threading.Channels;
 
 namespace oop_session05
 {
@@ -163,12 +166,37 @@ namespace oop_session05
             // • The method should create a copy of the current shipment.
             // • Demonstrate the difference between assigning one object variable to another and creating an actual copy.
 
-            Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
-            Shipment shipment2 = shipment1;                      // same reference, NOT a copy
-            Console.WriteLine(ReferenceEquals(shipment1 , shipment2));  // True
+            //Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            //Shipment shipment2 = shipment1;                      // same reference, NOT a copy
+            //Console.WriteLine(ReferenceEquals(shipment1 , shipment2));  // True
 
-            Shipment copy = shipment1.CopyShipment();           // new object
-            Console.WriteLine(ReferenceEquals(shipment1 , copy));   // false
+            //Shipment copy = shipment1.CopyShipment();           // new object
+            //Console.WriteLine(ReferenceEquals(shipment1 , copy));   // false
+            #endregion
+
+            #region Shallow Copy
+            /*
+             * • Create Shipment ShallowCopy().
+             * • Use MemberwiseClone() to create the copy. 
+             * • The original and copied Shipment objects must be different objects. 
+             * • Their DeliveryAddress objects must still reference the same object.
+             * • Change the address through the copied shipment and demonstrate that the original shipment's address is also 
+             * affected.
+             */
+
+            Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+
+            Shipment shipment2 = shipment1.ShallowCopy();
+            Console.WriteLine(ReferenceEquals(shipment1,shipment2)); // False -> different objects
+            Console.WriteLine(ReferenceEquals(shipment1.Destination , shipment2.Destination));  // true -> same Address
+            Console.WriteLine();
+            shipment2.Destination.City = "Giza";
+            Console.WriteLine(shipment2.Destination.City);  // Giza
+            Console.WriteLine(shipment1.Destination.City);  // Giza -> orignal shipment affected
+
+
+
+
             #endregion
 
         }
