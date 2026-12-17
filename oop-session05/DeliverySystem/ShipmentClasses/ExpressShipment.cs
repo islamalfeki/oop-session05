@@ -23,7 +23,7 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
 
 
         public override decimal EstimatedCost => DeliveryFee + (Weight * 5) + ExtraFee;
-        public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee) : base(trackingCode, description, weight, deliveryFee, destination)
+        public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee, string trackingStatus = "Out For Delivery") : base(trackingCode, description, weight, deliveryFee, destination, trackingStatus)
         {
             ExtraFee = extraFee;
         }
@@ -44,7 +44,7 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
 
         public override string GetTrackingStatus()
         {
-           return $"Shipment {TrackingCode} is Out for Delivery";
+           return $"Shipment {TrackingCode} is Out For Deliverey";
         }
 
         public decimal CalculateInsurance()

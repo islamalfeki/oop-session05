@@ -1,5 +1,6 @@
 ﻿using oop_session05.DeliverySystem.DeliveryCenterClasses;
 using oop_session05.DeliverySystem.ShipmentClasses;
+using System.ComponentModel;
 using System.Diagnostics.Metrics;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -270,11 +271,36 @@ namespace oop_session05
             * • Return true only when the tracking status is Delivered.
             */
 
-            InternationalShipment international = new InternationalShipment(
-                "SH003", "Television", 8, 120, new DeliveryAddress("Cairo", "Tahrir Street", 15), "Germany", 100);
+            //Shipment international = new InternationalShipment(
+            //    "SH003", "Television", 8, 120, new DeliveryAddress("Cairo", "Tahrir Street", 15), "Germany", 100);
 
-            Console.WriteLine(international.GetSummary());
-            Console.WriteLine(international.IsDelivered());
+            //Console.WriteLine(international.GetSummary());
+            //Console.WriteLine(international.IsDelivered());
+
+            //StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+
+            //Console.WriteLine(standard.GetSummary());
+            //Console.WriteLine(standard.IsDelivered());
+
+            #endregion
+
+            #region Partial Shipment Class &  Partial Method 
+            /*
+             * • Convert the existing Shipment class into a partial class. 
+             * • Split it into at least two files: Shipment.cs and Shipment.Tracking.cs.
+             * • Shipment.cs should contain the main properties, constructor, EstimatedCost, PrintShipment(), and other existing
+             * functionality.
+             * • Shipment.Tracking.cs should contain tracking-related members such as tracking status, GetTrackingStatus(), and
+             * UpdateTrackingStatus(). 
+             * 
+             * 
+             * 
+             * • Declare a partial method: partial void OnTrackingStatusChanged(string newStatus); 
+             * • Call it from UpdateTrackingStatus(). 
+             * • Implement the partial method in another part of the Shipment class. 
+             * • Display a message when the tracking status changes.
+            */
+
             #endregion
 
         }

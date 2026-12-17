@@ -11,13 +11,13 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
     {
         public static string GetSummary (this Shipment shipment)
         {
-            return $"{shipment.TrackingCode} | {shipment.GetType().Name.Replace("Shipment","")} | {shipment.Weight} KG | {shipment.GetTrackingStatus()}";
+            return $"{shipment.TrackingCode} | {shipment.GetType().Name.Replace("Shipment","")} | {shipment.Weight} KG | {shipment.TrackingStatus}";
 
         }
 
         public static bool IsDelivered(this Shipment shipment)
         {
-            if (shipment is InternationalShipment)
+            if (shipment.TrackingStatus == "Delivered")
                 return true;
             else
                 return false;

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace oop_session05.DeliverySystem.ShipmentClasses
 {
-    internal abstract class Shipment
+    internal abstract partial class Shipment
     {
         #region Attributes
         private string trackingCode = "Unknown";
@@ -72,13 +72,14 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
         {
         }
 
-        public Shipment(string trackingCode , string description , decimal weight , decimal deliveryFee , DeliveryAddress destination) 
+        public Shipment(string trackingCode , string description , decimal weight , decimal deliveryFee , DeliveryAddress destination , string trackingStatus = "In Transit") 
         {
             TrackingCode = trackingCode;
             Description = description;
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination;
+            TrackingStatus = trackingStatus;
             totalShipmentsCreated++;
         }
 
@@ -99,7 +100,7 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
 
         // abstract method
         public abstract void PrintShipment();
-        public abstract string GetTrackingStatus();
+       
 
         // Method Overloading
         public void UpdateWeight(decimal newWeight)
@@ -139,6 +140,9 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
             return totalShipmentsCreated; 
         }
 
+        // partial method
+
+         partial void OnTrackingStatusChanged(string newStatus);
 
         #endregion
 

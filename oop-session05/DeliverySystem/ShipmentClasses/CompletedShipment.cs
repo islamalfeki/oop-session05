@@ -14,7 +14,7 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
 
         }
 
-        public override decimal EstimatedCost => throw new NotImplementedException();
+        public override decimal EstimatedCost => DeliveryFee + (Weight * 5);
 
         public override string GetTrackingStatus()
         {
@@ -23,8 +23,11 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
 
         public override void PrintShipment()
         {
-            //Console.WriteLine("[Completed Shipment]");
-            //base.PrintShipment();
+            Console.WriteLine();
+            Console.WriteLine("Completed Shipment");
+            Console.WriteLine();
+            Console.WriteLine($"Tracking Code : {TrackingCode}");
+            Console.WriteLine($"Estimated Cost : {EstimatedCost} EGP");
         }
     }
 }

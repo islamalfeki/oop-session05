@@ -45,8 +45,8 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
             }
         }
 
-        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination , string destinationCountry, decimal customsFee) 
-			: base (trackingCode , description, weight, deliveryFee, destination)
+        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination , string destinationCountry, decimal customsFee, string trackingStatus = "Delivered") 
+			: base (trackingCode , description, weight, deliveryFee, destination , trackingStatus)
         {
             DestinationCountry = destinationCountry;
 			CustomsFee = customsFee;

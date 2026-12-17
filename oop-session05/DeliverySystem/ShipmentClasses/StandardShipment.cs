@@ -10,7 +10,7 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
 {
     internal class StandardShipment : Shipment , ITrackable, IInsurable
     {
-        public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination) : base (trackingCode, description,weight,deliveryFee,destination)
+        public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination ) : base (trackingCode, description,weight,deliveryFee,destination)
         {
 
         }
@@ -22,10 +22,9 @@ namespace oop_session05.DeliverySystem.ShipmentClasses
             return 0.05m * EstimatedCost;
         }
 
-
         public override string GetTrackingStatus()
         {
-            return $"Shipment {TrackingCode} is Ready";
+            return base.GetTrackingStatus();
         }
 
         public override void PrintShipment()
